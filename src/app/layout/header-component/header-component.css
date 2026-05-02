@@ -1,0 +1,77 @@
+
+/* 🔥 SPINNER OVERLAY */
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 9999;
+}
+
+/* 🔥 SIDEBAR FIXED LEFT */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background: #1e1e2f;
+  padding: 15px;
+  z-index: 1000;
+}
+
+/* 🔥 MAIN CONTENT SHIFT RIGHT */
+.main-content {
+  margin-left: 250px;
+  padding: 20px;
+}
+
+/* 🔥 NAV LINKS */
+.link {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.link:hover {
+  background: #2c2c3e;
+}
+
+/* 🔥 DROPDOWN */
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.3s ease;
+  padding-left: 10px;
+}
+
+.submenu a {
+  display: block;
+  padding: 8px;
+  color: #bbb;
+  text-decoration: none;
+}
+
+.submenu a:hover {
+  color: white;
+}
+
+/* 🔥 CHECKBOX MAGIC */
+input:checked + .toggle + .submenu {
+  max-height: 200px;
+}
+
+/* 🔥 BACK TO TOP */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #0d6efd;
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  z-index: 1100;
+}

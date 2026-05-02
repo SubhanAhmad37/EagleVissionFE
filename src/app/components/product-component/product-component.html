@@ -1,0 +1,159 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <button type="button" class="btn btn-outline-primary float-end mt-3" data-bs-toggle="modal"
+                data-bs-target="#exampleModal" (click)="resetForm()">
+                Add Product
+            </button>
+
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">Add Product</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <form class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Product Name</label>
+                                    <input type="text" class="form-control" name="name" [(ngModel)]="productModel.name">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Company Name</label>
+                                    <input type="text" class="form-control" name="companyName"
+                                        [(ngModel)]="productModel.companyName">
+                                </div>
+
+                                <div class="col-4">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-select" name="category" [(ngModel)]="productModel.category">
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Purchase Price</label>
+                                    <input type="number" class="form-control" name="purchasePrice"
+                                        [(ngModel)]="productModel.purchasePrice">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Sell Price</label>
+                                    <input type="number" class="form-control" name="sellPrice"
+                                        [(ngModel)]="productModel.sellPrice">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Bulk Price</label>
+                                    <input type="number" class="form-control" name="bulkPrice"
+                                        [(ngModel)]="productModel.bulkPrice">
+                                </div>
+
+                                <div class="col-4">
+                                    <label class="form-label">Barcode No</label>
+                                    <input type="text" class="form-control" name="barCodeNo"
+                                        [(ngModel)]="productModel.barCodeNo">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Stock</label>
+                                    <input type="number" class="form-control" name="stock"
+                                        [(ngModel)]="productModel.stock">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">State</label>
+                                    <select class="form-select" name="state" [(ngModel)]="productModel.state">
+                                        <option value="Available">Available</option>
+                                        <option value="Sold">Sold</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">Remarks</label>
+                                    <textarea class="form-control" rows="3" name="remarks"
+                                        [(ngModel)]="productModel.remarks"></textarea>
+                                </div>
+                                <!-- <div class="col-12">
+                                    <img>
+                                </div> -->
+                            </form>
+
+
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" (click)="onSubmit()"> Save </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="mb-3">Products List</h3>
+
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Category</th>
+                        <th>Barcode</th>
+                        <th>Purchase Price</th>
+                        <th>Sell Price</th>
+                        <th>Stock</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let p of allProductsList; let i=index">
+                        <td>{{i + 1}}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.companyName }}</td>
+                        <td>{{ p.category }}</td>
+                        <td>{{ p.barCodeNo }}</td>
+                        <td>{{ p.purchasePrice }}</td>
+                        <td>{{ p.sellPrice }}</td>
+                        <td>{{ p.stock }}</td>
+                        <td>
+                            <span class="badge bg-success" *ngIf="p.state === 'available'">
+                                {{ p.state }}
+                            </span>
+
+                            <span class="badge bg-danger" *ngIf="p.state === 'Sold'">
+                                {{ p.state }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+
+</div>
